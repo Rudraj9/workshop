@@ -1,0 +1,395 @@
+:root{--cyan:#00d4ff;--gold:#ffaa00;--green:#00ff88;--red:#ff3333;--bg:#020a0f;--panel:rgba(0,212,255,0.04);--border:rgba(0,212,255,0.2);}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--cyan);font-family:'Rajdhani',sans-serif;overflow-x:hidden;min-height:100vh;cursor:crosshair;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,212,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.025) 1px,transparent 1px);background-size:60px 60px;animation:gridMove 25s linear infinite;pointer-events:none;z-index:0;}
+@keyframes gridMove{0%{transform:translateY(0);}100%{transform:translateY(60px);}}
+
+/* BOOT OVERLAY */
+#boot-overlay{position:fixed;inset:0;background:#000;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity 1s ease;}
+#boot-overlay.fade-out{opacity:0;pointer-events:none;}
+.boot-logo{font-family:'Orbitron',monospace;font-size:3rem;font-weight:900;color:var(--cyan);text-shadow:0 0 40px var(--cyan);animation:bootPulse 0.5s ease-in-out infinite alternate;}
+@keyframes bootPulse{from{text-shadow:0 0 20px var(--cyan);}to{text-shadow:0 0 60px var(--cyan),0 0 100px var(--cyan);}}
+.boot-bar-wrap{width:300px;height:3px;background:rgba(0,212,255,0.1);border:1px solid var(--border);}
+.boot-bar-fill{height:100%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);width:0;transition:width 0.05s linear;}
+.boot-text{font-family:'Share Tech Mono',monospace;font-size:0.7rem;color:rgba(0,212,255,0.6);letter-spacing:0.2em;}
+
+/* SCAN */
+.scanlines{position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.12) 2px,rgba(0,0,0,0.12) 4px);pointer-events:none;z-index:999;opacity:0.6;}
+.scan-line{position:fixed;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(0,212,255,0.5),transparent);animation:scanLine 7s linear infinite;z-index:998;pointer-events:none;}
+@keyframes scanLine{0%{top:-2px;opacity:0;}5%{opacity:1;}95%{opacity:1;}100%{top:100vh;opacity:0;}}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:200;padding:14px 40px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);background:rgba(2,10,15,0.9);backdrop-filter:blur(20px);}
+.hud-logo{font-family:'Orbitron',monospace;font-size:1.05rem;font-weight:900;letter-spacing:0.3em;color:var(--cyan);text-shadow:0 0 20px var(--cyan);animation:logoPulse 3s ease-in-out infinite;}
+@keyframes logoPulse{0%,100%{text-shadow:0 0 20px var(--cyan);}50%{text-shadow:0 0 40px var(--cyan),0 0 80px var(--cyan);}}
+.hud-status{display:flex;gap:25px;font-family:'Share Tech Mono',monospace;font-size:0.65rem;color:rgba(0,212,255,0.6);}
+.status-item{display:flex;align-items:center;gap:6px;}
+.status-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:blink 2s ease-in-out infinite;}
+.status-dot.warn{background:var(--gold);box-shadow:0 0 8px var(--gold);}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.2;}}
+
+/* CORNERS + RADAR */
+.corner-hud{position:fixed;width:50px;height:50px;opacity:0.35;z-index:50;pointer-events:none;}
+.corner-hud::before,.corner-hud::after{content:'';position:absolute;background:var(--cyan);}
+.corner-hud::before{width:100%;height:1px;top:0;left:0;}
+.corner-hud::after{height:100%;width:1px;top:0;left:0;}
+.corner-hud.tl{top:70px;left:20px;}.corner-hud.tr{top:70px;right:20px;transform:scaleX(-1);}
+.corner-hud.bl{bottom:20px;left:20px;transform:scaleY(-1);}.corner-hud.br{bottom:20px;right:20px;transform:scale(-1);}
+.radar{position:fixed;bottom:30px;right:30px;width:90px;height:90px;opacity:0.35;z-index:50;pointer-events:none;}
+.radar-ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--cyan);}
+.radar-ring:nth-child(2){inset:18px;opacity:0.7;}.radar-ring:nth-child(3){inset:36px;opacity:0.9;}
+.radar-sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,rgba(0,212,255,0.5) 25deg,transparent 50deg);animation:radarSpin 3s linear infinite;}
+@keyframes radarSpin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.radar-cross{position:absolute;inset:0;}
+.radar-cross::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(0,212,255,0.3);}
+.radar-cross::after{content:'';position:absolute;top:50%;left:0;right:0;height:1px;background:rgba(0,212,255,0.3);}
+.side-text{position:fixed;right:15px;top:50%;transform:translateY(-50%) rotate(90deg);font-family:'Share Tech Mono',monospace;font-size:0.55rem;letter-spacing:0.3em;color:rgba(0,212,255,0.18);white-space:nowrap;z-index:50;pointer-events:none;}
+
+/* CANVAS */
+#neural-canvas{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.5;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:130px 40px 80px;position:relative;z-index:10;}
+.hero-inner{display:grid;grid-template-columns:1fr 320px;gap:60px;align-items:center;max-width:1100px;width:100%;}
+.hero-left{text-align:left;}
+
+/* HOLOGRAM */
+.hologram-wrap{position:relative;width:280px;height:280px;margin:0 auto;display:flex;align-items:center;justify-content:center;}
+.h-ring{position:absolute;border-radius:50%;border:1px solid rgba(0,212,255,0.2);animation:hRotate linear infinite;}
+.h-ring:nth-child(1){inset:0;border-top-color:var(--cyan);border-right-color:transparent;animation-duration:4s;box-shadow:0 0 10px rgba(0,212,255,0.15);}
+.h-ring:nth-child(2){inset:15px;border-bottom-color:var(--cyan);border-left-color:transparent;animation-duration:6s;animation-direction:reverse;}
+.h-ring:nth-child(3){inset:35px;border-top-color:var(--gold);border-right-color:transparent;animation-duration:8s;}
+.h-ring:nth-child(4){inset:55px;border-bottom-color:rgba(0,212,255,0.4);border-left-color:transparent;animation-duration:5s;animation-direction:reverse;}
+@keyframes hRotate{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.photo-frame{position:absolute;inset:70px;border-radius:50%;overflow:hidden;border:2px solid rgba(0,212,255,0.4);box-shadow:0 0 30px rgba(0,212,255,0.3),inset 0 0 20px rgba(0,212,255,0.1);animation:photoGlow 3s ease-in-out infinite;}
+@keyframes photoGlow{0%,100%{box-shadow:0 0 20px rgba(0,212,255,0.3),inset 0 0 15px rgba(0,212,255,0.1);}50%{box-shadow:0 0 50px rgba(0,212,255,0.6),inset 0 0 30px rgba(0,212,255,0.2);}}
+.photo-frame img{width:100%;height:100%;object-fit:cover;filter:saturate(0.2) brightness(0.85) hue-rotate(180deg);}
+.photo-placeholder{width:100%;height:100%;background:radial-gradient(circle,rgba(0,212,255,0.15),rgba(0,212,255,0.02));display:flex;align-items:center;justify-content:center;font-family:'Orbitron',monospace;font-size:2.5rem;font-weight:900;color:var(--cyan);text-shadow:0 0 30px var(--cyan);}
+.photo-glitch{position:absolute;inset:70px;border-radius:50%;pointer-events:none;overflow:hidden;}
+.photo-glitch::before{content:'';position:absolute;left:0;right:0;height:40%;background:linear-gradient(transparent,rgba(0,212,255,0.06),transparent);animation:glitchSweep 2.5s ease-in-out infinite;}
+@keyframes glitchSweep{0%{top:-40%;}100%{top:140%;}}
+
+/* TEXT */
+.sys-label{font-family:'Share Tech Mono',monospace;font-size:0.7rem;letter-spacing:0.4em;color:rgba(0,212,255,0.45);margin-bottom:12px;animation:fadeUp 1s 1s both;}
+.main-title{font-family:'Orbitron',monospace;font-size:clamp(2.2rem,5vw,4rem);font-weight:900;letter-spacing:0.05em;line-height:1.05;margin-bottom:8px;animation:fadeUp 1s 1.2s both;}
+.main-title .name{color:var(--cyan);text-shadow:0 0 30px var(--cyan),0 0 60px rgba(0,212,255,0.3);display:block;}
+.main-title .verb{color:rgba(0,212,255,0.25);font-size:0.45em;letter-spacing:0.4em;display:block;margin-top:6px;}
+.classified-tag{display:inline-block;background:rgba(255,170,0,0.08);border:1px solid rgba(255,170,0,0.35);color:var(--gold);font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:0.25em;padding:4px 14px;margin:14px 0 22px;animation:fadeUp 1s 1.4s both,goldPulse 2.5s ease-in-out infinite;}
+@keyframes goldPulse{0%,100%{box-shadow:0 0 8px rgba(255,170,0,0.15);}50%{box-shadow:0 0 20px rgba(255,170,0,0.4);}}
+.cook-text{font-size:clamp(0.9rem,2vw,1.1rem);font-weight:300;color:rgba(0,212,255,0.6);line-height:1.9;animation:fadeUp 1s 1.6s both;}
+.cook-text .hl{color:var(--cyan);font-weight:600;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+/* TYPEWRITER */
+.tw-wrap{margin-top:24px;animation:fadeUp 1s 1.8s both;}
+#typewriter{font-family:'Share Tech Mono',monospace;font-size:0.8rem;color:rgba(0,212,255,0.65);overflow:hidden;white-space:nowrap;border-right:2px solid var(--cyan);width:0;animation:typing 3.5s steps(60) 2s forwards,blinkCursor 0.8s step-end infinite;display:inline-block;max-width:480px;}
+@keyframes typing{to{width:100%;}}
+@keyframes blinkCursor{0%,100%{border-color:var(--cyan);}50%{border-color:transparent;}}
+
+/* PROGRESS */
+.progress-section{max-width:460px;margin-top:32px;animation:fadeUp 1s 2s both;}
+.progress-label{display:flex;justify-content:space-between;font-family:'Share Tech Mono',monospace;font-size:0.65rem;color:rgba(0,212,255,0.45);margin-bottom:6px;}
+.progress-bar-wrap{height:3px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.12);position:relative;overflow:hidden;margin-bottom:16px;}
+.progress-fill{height:100%;background:linear-gradient(90deg,transparent,var(--cyan));box-shadow:0 0 12px var(--cyan);animation:fillCyan 2.5s ease-out 2.5s both;}
+@keyframes fillCyan{from{width:0;}to{width:67%;}}
+.progress-fill.gold{background:linear-gradient(90deg,transparent,var(--gold));box-shadow:0 0 12px var(--gold);animation:fillGold 2.5s ease-out 3s both;}
+@keyframes fillGold{from{width:0;}to{width:42%;}}
+.progress-fill.red{background:linear-gradient(90deg,transparent,var(--red));box-shadow:0 0 12px var(--red);animation:fillRed 2.5s ease-out 3.5s both;}
+@keyframes fillRed{from{width:0;}to{width:89%;}}
+
+/* ALERT */
+.alert-outer{position:relative;z-index:10;padding:0 40px;max-width:1100px;margin:0 auto;}
+.alert-box{border:1px solid rgba(255,170,0,0.25);background:rgba(255,170,0,0.03);padding:18px 28px;display:flex;align-items:center;gap:18px;animation:fadeUp 1s 2.5s both;}
+.alert-icon{font-size:1.3rem;animation:blink 1s ease-in-out infinite;}
+.alert-text{font-family:'Share Tech Mono',monospace;font-size:0.7rem;color:var(--gold);line-height:1.6;letter-spacing:0.04em;}
+.alert-text span{display:block;font-family:'Rajdhani',sans-serif;font-size:0.9rem;margin-top:3px;color:rgba(255,170,0,0.65);}
+
+/* PANELS */
+.panels-section{padding:50px 40px;position:relative;z-index:10;}
+.panels-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;max-width:1100px;margin:0 auto;}
+.panel{background:var(--panel);border:1px solid var(--border);padding:26px;position:relative;overflow:hidden;transition:border-color 0.3s,box-shadow 0.3s;animation:fadeUp 1s both;}
+.panel:hover{border-color:rgba(0,212,255,0.45);box-shadow:0 0 25px rgba(0,212,255,0.08);}
+.panel:nth-child(1){animation-delay:2s;}.panel:nth-child(2){animation-delay:2.2s;}.panel:nth-child(3){animation-delay:2.4s;}
+.panel::before{content:'';position:absolute;top:0;left:0;width:35px;height:1px;background:var(--cyan);opacity:0.7;}
+.panel::after{content:'';position:absolute;top:0;left:0;width:1px;height:35px;background:var(--cyan);opacity:0.7;}
+.panel-hdr{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid rgba(0,212,255,0.08);}
+.panel-icon{width:32px;height:32px;border:1px solid rgba(0,212,255,0.3);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:0.9rem;}
+.panel-title{font-family:'Orbitron',monospace;font-size:0.7rem;letter-spacing:0.18em;color:var(--cyan);}
+.panel-sub{font-family:'Share Tech Mono',monospace;font-size:0.58rem;color:rgba(0,212,255,0.35);margin-top:2px;}
+.panel-body{font-size:0.9rem;color:rgba(0,212,255,0.55);line-height:1.8;font-weight:300;}
+.panel-body strong{color:var(--cyan);font-weight:600;}
+.data-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(0,212,255,0.05);font-family:'Share Tech Mono',monospace;font-size:0.68rem;}
+.dk{color:rgba(0,212,255,0.4);}.dv{color:var(--cyan);}.dv.gold{color:var(--gold);}.dv.green{color:var(--green);}
+
+/* COUNTDOWN */
+.countdown-wrap{position:relative;z-index:10;text-align:center;padding:60px 40px 30px;border-top:1px solid var(--border);}
+.cd-label{font-family:'Share Tech Mono',monospace;font-size:0.68rem;letter-spacing:0.4em;color:rgba(0,212,255,0.35);margin-bottom:24px;}
+.cd-tiles{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;}
+.tile{background:var(--panel);border:1px solid var(--border);padding:16px 22px;position:relative;min-width:80px;text-align:center;transition:border-color 0.3s;}
+.tile::before{content:'';position:absolute;top:0;left:0;width:20px;height:1px;background:var(--cyan);}
+.tile::after{content:'';position:absolute;top:0;left:0;width:1px;height:20px;background:var(--cyan);}
+.tile:hover{border-color:rgba(0,212,255,0.45);}
+.tile-num{font-family:'Orbitron',monospace;font-size:2rem;font-weight:900;color:var(--cyan);text-shadow:0 0 20px var(--cyan);display:block;}
+.tile-lbl{font-family:'Share Tech Mono',monospace;font-size:0.58rem;letter-spacing:0.25em;color:rgba(0,212,255,0.4);margin-top:4px;display:block;}
+.cd-sub{font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;color:rgba(0,212,255,0.22);margin-top:16px;}
+
+/* TERMINAL */
+.terminal-section{padding:40px;position:relative;z-index:10;}
+.terminal{max-width:700px;margin:0 auto;background:rgba(0,0,0,0.7);border:1px solid rgba(0,212,255,0.3);box-shadow:0 0 40px rgba(0,212,255,0.06);}
+.term-header{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid rgba(0,212,255,0.15);background:rgba(0,212,255,0.03);}
+.term-dot{width:10px;height:10px;border-radius:50%;}
+.term-dot:nth-child(1){background:#ff5f57;}.term-dot:nth-child(2){background:var(--gold);}.term-dot:nth-child(3){background:var(--green);}
+.term-title{font-family:'Share Tech Mono',monospace;font-size:0.65rem;color:rgba(0,212,255,0.4);margin-left:8px;letter-spacing:0.2em;}
+.term-body{padding:20px;min-height:220px;max-height:340px;overflow-y:auto;}
+.term-body::-webkit-scrollbar{width:4px;}.term-body::-webkit-scrollbar-thumb{background:rgba(0,212,255,0.2);}
+.term-line{font-family:'Share Tech Mono',monospace;font-size:0.75rem;line-height:1.8;color:rgba(0,212,255,0.7);}
+.term-line.system{color:rgba(0,212,255,0.35);}.term-line.response{color:var(--green);}.term-line.warn{color:var(--gold);}.term-line.error{color:var(--red);}.term-line.easter{color:#ff88ff;}
+.term-input-row{display:flex;align-items:center;gap:8px;padding:12px 20px;border-top:1px solid rgba(0,212,255,0.1);}
+.term-prompt{font-family:'Share Tech Mono',monospace;font-size:0.75rem;color:var(--cyan);white-space:nowrap;}
+#term-input{flex:1;background:transparent;border:none;outline:none;font-family:'Share Tech Mono',monospace;font-size:0.75rem;color:var(--cyan);caret-color:var(--cyan);}
+.term-hint{font-family:'Share Tech Mono',monospace;font-size:0.6rem;color:rgba(0,212,255,0.22);text-align:center;padding:8px 20px 12px;letter-spacing:0.12em;}
+
+/* PORTFOLIO */
+.portfolio-wrap{text-align:center;padding:40px 40px 20px;position:relative;z-index:10;}
+.portfolio-btn{display:inline-flex;align-items:center;gap:12px;text-decoration:none;border:1px solid rgba(0,212,255,0.35);padding:13px 32px;font-family:'Orbitron',monospace;font-size:0.72rem;letter-spacing:0.22em;color:var(--cyan);background:rgba(0,212,255,0.03);position:relative;overflow:hidden;transition:all 0.3s;cursor:pointer;}
+.portfolio-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(0,212,255,0.1),transparent);transform:translateX(-100%);transition:transform 0.5s;}
+.portfolio-btn:hover::before{transform:translateX(100%);}
+.portfolio-btn:hover{border-color:var(--cyan);color:#fff;text-shadow:0 0 10px var(--cyan);box-shadow:0 0 25px rgba(0,212,255,0.25);}
+.btn-arrow{opacity:0;transform:translateX(-8px);transition:all 0.3s;}
+.portfolio-btn:hover .btn-arrow{opacity:1;transform:translateX(0);}
+.portfolio-sub{font-family:'Share Tech Mono',monospace;font-size:0.6rem;color:rgba(0,212,255,0.28);letter-spacing:0.3em;margin-top:10px;}
+
+/* FOOTER */
+footer{text-align:center;padding:30px;border-top:1px solid var(--border);position:relative;z-index:10;}
+footer p{font-family:'Share Tech Mono',monospace;font-size:0.6rem;color:rgba(0,212,255,0.16);letter-spacing:0.3em;}
+
+/* EASTER EGG */
+#egg-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:5000;align-items:center;justify-content:center;}
+#egg-modal.show{display:flex;}
+.egg-box{border:1px solid #ff88ff;background:rgba(15,0,20,0.97);padding:40px;max-width:500px;text-align:center;box-shadow:0 0 60px rgba(255,136,255,0.25);animation:eggAppear 0.4s ease;}
+@keyframes eggAppear{from{transform:scale(0.8);opacity:0;}to{transform:scale(1);opacity:1;}}
+.egg-title{font-family:'Orbitron',monospace;font-size:1.5rem;font-weight:900;color:#ff88ff;text-shadow:0 0 30px #ff88ff;margin-bottom:16px;}
+.egg-text{font-family:'Share Tech Mono',monospace;font-size:0.78rem;color:rgba(255,136,255,0.7);line-height:1.9;margin-bottom:24px;}
+.egg-close{background:transparent;border:1px solid #ff88ff;color:#ff88ff;font-family:'Orbitron',monospace;font-size:0.65rem;letter-spacing:0.2em;padding:8px 20px;cursor:pointer;transition:all 0.3s;}
+.egg-close:hover{background:rgba(255,136,255,0.1);box-shadow:0 0 15px rgba(255,136,255,0.3);}
+
+/* ===== HARRY POTTER THEME — FULL MAGICAL OVERHAUL ===== */
+[data-theme="hogwarts"]{--cyan:#d4a843;--gold:#9b4f7a;--green:#7bc47e;--red:#b85470;--bg:#06031a;--panel:rgba(212,168,67,0.05);--border:rgba(212,168,67,0.22);}
+[data-theme="hogwarts"] body{font-family:'Cormorant Garamond',serif;cursor:crosshair;background:#06031a;}
+[data-theme="hogwarts"] body::before{background-image:none;background:radial-gradient(ellipse at 15% 15%,rgba(120,50,180,0.12) 0%,transparent 55%),radial-gradient(ellipse at 85% 80%,rgba(80,30,140,0.1) 0%,transparent 50%),radial-gradient(ellipse at 50% 40%,rgba(212,168,67,0.04) 0%,transparent 60%);animation:none;}
+
+/* Fonts - Headings (Cinzel Decorative) */
+[data-theme="hogwarts"] .hud-logo,
+[data-theme="hogwarts"] .main-title .name,
+[data-theme="hogwarts"] .main-title .verb,
+[data-theme="hogwarts"] .panel-title,
+[data-theme="hogwarts"] .portfolio-btn,
+[data-theme="hogwarts"] .egg-title,
+[data-theme="hogwarts"] .skills-hdr-title,
+[data-theme="hogwarts"] .skill-panel-title,
+[data-theme="hogwarts"] .tile-num{font-family:'Cinzel Decorative',serif !important;letter-spacing:0.04em;}
+/* Fonts - Body (Cormorant Garamond) */
+[data-theme="hogwarts"] .hud-status *,[data-theme="hogwarts"] .sys-label,[data-theme="hogwarts"] .classified-tag,[data-theme="hogwarts"] #typewriter,[data-theme="hogwarts"] .progress-label,[data-theme="hogwarts"] .alert-text,[data-theme="hogwarts"] .alert-text span,[data-theme="hogwarts"] .panel-sub,[data-theme="hogwarts"] .data-row,[data-theme="hogwarts"] .cd-label,[data-theme="hogwarts"] .tile-lbl,[data-theme="hogwarts"] .cd-sub,[data-theme="hogwarts"] .term-title,[data-theme="hogwarts"] .term-line,[data-theme="hogwarts"] .term-prompt,[data-theme="hogwarts"] #term-input,[data-theme="hogwarts"] .term-hint,[data-theme="hogwarts"] .portfolio-sub,[data-theme="hogwarts"] footer p,[data-theme="hogwarts"] .cook-text,[data-theme="hogwarts"] .panel-body,[data-theme="hogwarts"] .skills-hdr-label,[data-theme="hogwarts"] .skill-tag,[data-theme="hogwarts"] .theme-toggle-btn,[data-theme="hogwarts"] .alert-icon{font-family:'Cormorant Garamond',serif !important;}
+
+/* Scanlines → magical mist */
+[data-theme="hogwarts"] .scanlines{opacity:0.04;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(120,50,180,0.04) 3px,rgba(120,50,180,0.04) 6px);}
+[data-theme="hogwarts"] .scan-line{background:linear-gradient(90deg,transparent,rgba(212,168,67,0.12),transparent);animation-duration:14s;}
+
+/* Header */
+[data-theme="hogwarts"] header{background:rgba(6,3,26,0.96);border-bottom-color:rgba(212,168,67,0.15);}
+
+/* Panels — ancient tome feel */
+[data-theme="hogwarts"] .panel{background:rgba(10,5,28,0.9);border-color:rgba(212,168,67,0.18);box-shadow:inset 0 0 40px rgba(100,40,160,0.06);}
+[data-theme="hogwarts"] .panel:hover{border-color:rgba(212,168,67,0.5);box-shadow:0 0 35px rgba(212,168,67,0.09),inset 0 0 40px rgba(212,168,67,0.03);}
+[data-theme="hogwarts"] .panel::before,[data-theme="hogwarts"] .panel::after,[data-theme="hogwarts"] .corner-hud::before,[data-theme="hogwarts"] .corner-hud::after{background:#d4a843;}
+[data-theme="hogwarts"] .panel-hdr{border-bottom-color:rgba(212,168,67,0.08);}
+
+/* Radar → magical compass */
+[data-theme="hogwarts"] .radar{opacity:0.5;}
+[data-theme="hogwarts"] .radar-ring{border-color:rgba(212,168,67,0.45);}
+[data-theme="hogwarts"] .radar-sweep{background:conic-gradient(from 0deg,transparent 0deg,rgba(212,168,67,0.4) 30deg,transparent 60deg);}
+[data-theme="hogwarts"] .radar-cross::before,[data-theme="hogwarts"] .radar-cross::after{background:rgba(212,168,67,0.3);}
+
+/* Hologram rings → magical circles */
+[data-theme="hogwarts"] .h-ring:nth-child(1){border-top-color:#d4a843;border-right-color:transparent;box-shadow:0 0 18px rgba(212,168,67,0.2);}
+[data-theme="hogwarts"] .h-ring:nth-child(2){border-bottom-color:#d4a843;border-left-color:transparent;}
+[data-theme="hogwarts"] .h-ring:nth-child(3){border-top-color:#8b3a62;border-right-color:transparent;}
+[data-theme="hogwarts"] .h-ring:nth-child(4){border-bottom-color:rgba(212,168,67,0.3);border-left-color:transparent;}
+
+/* Photo frame → magical portrait */
+[data-theme="hogwarts"] .photo-frame{border-color:rgba(212,168,67,0.5);box-shadow:0 0 40px rgba(212,168,67,0.15),inset 0 0 20px rgba(212,168,67,0.05);animation:hpPortraitGlow 3s ease-in-out infinite;}
+@keyframes hpPortraitGlow{0%,100%{box-shadow:0 0 25px rgba(212,168,67,0.15),inset 0 0 15px rgba(212,168,67,0.05);}50%{box-shadow:0 0 65px rgba(212,168,67,0.3),inset 0 0 30px rgba(212,168,67,0.1),0 0 100px rgba(139,58,98,0.1);}}
+[data-theme="hogwarts"] .photo-frame img{filter:sepia(0.2) saturate(1.1) brightness(0.88);}
+
+/* Progress bars → potion fills */
+[data-theme="hogwarts"] .progress-fill{background:linear-gradient(90deg,transparent,#d4a843);box-shadow:0 0 14px rgba(212,168,67,0.55);}
+[data-theme="hogwarts"] .progress-fill.gold{background:linear-gradient(90deg,transparent,#8b3a62);box-shadow:0 0 14px rgba(139,58,98,0.55);}
+[data-theme="hogwarts"] .progress-fill.red{background:linear-gradient(90deg,transparent,#7bc47e);box-shadow:0 0 14px rgba(123,196,126,0.55);}
+[data-theme="hogwarts"] .progress-bar-wrap{background:rgba(212,168,67,0.04);border-color:rgba(212,168,67,0.1);}
+
+/* Alert box */
+[data-theme="hogwarts"] .alert-box{border-color:rgba(212,168,67,0.25);background:rgba(212,168,67,0.03);}
+
+/* Countdown tiles */
+[data-theme="hogwarts"] .tile{background:rgba(10,5,28,0.9);border-color:rgba(212,168,67,0.2);}
+[data-theme="hogwarts"] .tile:hover{border-color:rgba(212,168,67,0.5);}
+[data-theme="hogwarts"] .tile::before,[data-theme="hogwarts"] .tile::after{background:#d4a843;}
+
+/* Terminal → enchanted parchment */
+[data-theme="hogwarts"] .terminal{background:rgba(6,3,26,0.93);border-color:rgba(212,168,67,0.22);box-shadow:0 0 50px rgba(212,168,67,0.04);}
+[data-theme="hogwarts"] .term-header{border-bottom-color:rgba(212,168,67,0.1);background:rgba(212,168,67,0.02);}
+[data-theme="hogwarts"] .term-dot:nth-child(1){background:#8b3a62;}
+[data-theme="hogwarts"] .term-dot:nth-child(2){background:#d4a843;}
+[data-theme="hogwarts"] .term-dot:nth-child(3){background:#7bc47e;}
+[data-theme="hogwarts"] .term-input-row{border-top-color:rgba(212,168,67,0.08);}
+[data-theme="hogwarts"] #term-input{caret-color:#d4a843;}
+[data-theme="hogwarts"] .term-body::-webkit-scrollbar-thumb{background:rgba(212,168,67,0.2);}
+
+/* Portfolio button */
+[data-theme="hogwarts"] .portfolio-btn{border-color:rgba(212,168,67,0.3);background:rgba(212,168,67,0.03);}
+[data-theme="hogwarts"] .portfolio-btn:hover{border-color:#d4a843;text-shadow:0 0 10px rgba(212,168,67,0.6);box-shadow:0 0 30px rgba(212,168,67,0.15);}
+[data-theme="hogwarts"] .portfolio-btn::before{background:linear-gradient(90deg,transparent,rgba(212,168,67,0.12),transparent);}
+
+/* Skills section */
+[data-theme="hogwarts"] .skill-panel{background:rgba(10,5,28,0.9);border-color:rgba(212,168,67,0.15);}
+[data-theme="hogwarts"] .skill-panel:hover{border-color:rgba(212,168,67,0.4);box-shadow:0 0 20px rgba(212,168,67,0.06);}
+[data-theme="hogwarts"] .skill-panel::before,[data-theme="hogwarts"] .skill-panel::after{background:#d4a843;}
+[data-theme="hogwarts"] .skill-panel-title{border-bottom-color:rgba(212,168,67,0.08);}
+[data-theme="hogwarts"] .skill-tag{color:rgba(212,168,67,0.72);border-color:rgba(212,168,67,0.18);background:rgba(212,168,67,0.04);}
+[data-theme="hogwarts"] .skill-tag:hover{border-color:#d4a843;color:#d4a843;box-shadow:0 0 12px rgba(212,168,67,0.2);}
+[data-theme="hogwarts"] .skill-tag.gold{color:#9b4f7a;border-color:rgba(155,79,122,0.28);background:rgba(155,79,122,0.04);}
+[data-theme="hogwarts"] .skill-tag.gold:hover{border-color:#9b4f7a;box-shadow:0 0 12px rgba(155,79,122,0.2);}
+[data-theme="hogwarts"] .skill-tag.green{color:#7bc47e;border-color:rgba(123,196,126,0.28);background:rgba(123,196,126,0.04);}
+[data-theme="hogwarts"] .skill-tag.green:hover{border-color:#7bc47e;box-shadow:0 0 12px rgba(123,196,126,0.2);}
+
+/* Easter egg in HP mode */
+[data-theme="hogwarts"] .egg-box{border-color:rgba(212,168,67,0.5);background:rgba(6,3,26,0.98);box-shadow:0 0 60px rgba(212,168,67,0.12);}
+[data-theme="hogwarts"] .egg-title{color:#d4a843;text-shadow:0 0 30px rgba(212,168,67,0.6);}
+[data-theme="hogwarts"] .egg-text{color:rgba(212,168,67,0.7);}
+[data-theme="hogwarts"] .egg-close{border-color:rgba(212,168,67,0.5);color:#d4a843;}
+[data-theme="hogwarts"] .egg-close:hover{background:rgba(212,168,67,0.08);box-shadow:0 0 15px rgba(212,168,67,0.2);}
+
+/* ===== THEME TOGGLE BUTTON ===== */
+.header-right{display:flex;align-items:center;gap:20px;}
+.theme-toggle-btn{background:rgba(0,212,255,0.04);border:1px solid var(--border);color:var(--cyan);font-family:'Share Tech Mono',monospace;font-size:0.62rem;letter-spacing:0.15em;padding:6px 14px;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:6px;white-space:nowrap;}
+.theme-toggle-btn:hover{background:rgba(0,212,255,0.1);box-shadow:0 0 15px rgba(0,212,255,0.2);border-color:var(--cyan);}
+[data-theme="hogwarts"] .theme-toggle-btn{font-size:0.85rem;}
+[data-theme="hogwarts"] .theme-toggle-btn:hover{box-shadow:0 0 15px rgba(212,168,67,0.3);}
+
+/* ===== THEME FLASH OVERLAY ===== */
+.theme-flash{position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:0;}
+.theme-flash.active{animation:themeFlash 0.7s ease-out forwards;}
+@keyframes themeFlash{0%{opacity:0;}18%{opacity:0.45;}100%{opacity:0;}}
+
+/* ===== TECH SKILLS SECTION ===== */
+.skills-section{padding:50px 40px;position:relative;z-index:10;}
+.skills-hdr{text-align:center;margin-bottom:36px;}
+.skills-hdr-label{font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:0.4em;color:rgba(0,212,255,0.45);margin-bottom:10px;}
+.skills-hdr-title{font-family:'Orbitron',monospace;font-size:1.1rem;font-weight:700;letter-spacing:0.25em;color:var(--cyan);text-shadow:0 0 20px var(--cyan);}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;max-width:1100px;margin:0 auto;}
+.skill-panel{background:var(--panel);border:1px solid var(--border);padding:22px;position:relative;overflow:hidden;transition:border-color 0.3s,box-shadow 0.3s;}
+.skill-panel:hover{border-color:rgba(0,212,255,0.45);box-shadow:0 0 25px rgba(0,212,255,0.08);}
+.skill-panel::before{content:'';position:absolute;top:0;left:0;width:35px;height:1px;background:var(--cyan);opacity:0.7;}
+.skill-panel::after{content:'';position:absolute;top:0;left:0;width:1px;height:35px;background:var(--cyan);opacity:0.7;}
+.skill-panel-title{font-family:'Orbitron',monospace;font-size:0.65rem;letter-spacing:0.2em;color:var(--cyan);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid rgba(0,212,255,0.08);}
+.skill-tags{display:flex;flex-wrap:wrap;gap:8px;}
+.skill-tag{font-family:'Share Tech Mono',monospace;font-size:0.62rem;color:rgba(0,212,255,0.8);border:1px solid rgba(0,212,255,0.2);background:rgba(0,212,255,0.04);padding:4px 10px;letter-spacing:0.08em;transition:all 0.2s;cursor:default;}
+.skill-tag:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 10px rgba(0,212,255,0.15);}
+.skill-tag.gold{color:var(--gold);border-color:rgba(255,170,0,0.25);background:rgba(255,170,0,0.03);}
+.skill-tag.gold:hover{border-color:var(--gold);box-shadow:0 0 10px rgba(255,170,0,0.15);}
+.skill-tag.green{color:var(--green);border-color:rgba(0,255,136,0.25);background:rgba(0,255,136,0.03);}
+.skill-tag.green:hover{border-color:var(--green);box-shadow:0 0 10px rgba(0,255,136,0.15);}
+.skill-tag.red{color:var(--red);border-color:rgba(255,51,51,0.25);background:rgba(255,51,51,0.03);}
+
+/* ===== WAND CURSOR ===== */
+#wand-cursor{position:fixed;pointer-events:none;z-index:99999;display:none;width:88px;height:16px;top:0;left:0;transform-origin:4px 8px;}
+[data-theme="hogwarts"] body{cursor:none !important;}
+[data-theme="hogwarts"] #wand-cursor{display:block;}
+.wand-pulse{position:absolute;left:4px;top:8px;width:16px;height:16px;border-radius:50%;background:rgba(212,168,67,0.2);transform:translate(-50%,-50%);animation:wandPulse 1.6s ease-in-out infinite;pointer-events:none;}
+@keyframes wandPulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:0.7;}50%{transform:translate(-50%,-50%) scale(2.6);opacity:0;}}
+
+/* ===== HP DIARY TERMINAL ===== */
+[data-theme="hogwarts"] .terminal{background:radial-gradient(ellipse at 30% 40%,rgba(14,7,35,0.97) 0%,rgba(6,3,18,0.98) 100%);border-color:rgba(212,168,67,0.28);box-shadow:0 0 70px rgba(100,40,160,0.08),inset 0 0 100px rgba(0,0,0,0.5),0 0 30px rgba(212,168,67,0.03);}
+[data-theme="hogwarts"] .term-body{font-size:1.05rem;line-height:2.05;}
+[data-theme="hogwarts"] .term-line{font-size:1.05rem;line-height:2.05;animation:inkWrite 0.5s ease-out both;}
+@keyframes inkWrite{0%{opacity:0;filter:blur(2px);letter-spacing:0.14em;transform:translateX(-3px);}60%{opacity:0.9;filter:blur(0.2px);}100%{opacity:1;filter:blur(0);letter-spacing:normal;transform:translateX(0);}}
+[data-theme="hogwarts"] .term-line.vanishing{transition:opacity 5s ease,color 5s ease,filter 5s ease !important;opacity:0.07 !important;color:rgba(212,168,67,0.12) !important;filter:blur(0.5px) !important;}
+[data-theme="hogwarts"] .term-prompt,[data-theme="hogwarts"] #term-input,[data-theme="hogwarts"] .term-hint{font-size:1.05rem;}
+[data-theme="hogwarts"] .term-title{font-size:0.88rem;letter-spacing:0.1em;}
+[data-theme="hogwarts"] .term-hint{font-style:italic;opacity:0.6;}
+
+/* ===== HP LARGER FONTS ===== */
+[data-theme="hogwarts"] .sys-label{font-size:0.95rem;letter-spacing:0.18em;}
+[data-theme="hogwarts"] .classified-tag{font-size:0.9rem;padding:6px 18px;letter-spacing:0.18em;}
+[data-theme="hogwarts"] .cook-text{font-size:1.15rem;line-height:2.05;}
+[data-theme="hogwarts"] .panel-body{font-size:1rem;line-height:1.9;}
+[data-theme="hogwarts"] .data-row{font-size:0.85rem;}
+[data-theme="hogwarts"] .panel-sub{font-size:0.78rem;letter-spacing:0.1em;}
+[data-theme="hogwarts"] .cd-label{font-size:0.88rem;letter-spacing:0.25em;}
+[data-theme="hogwarts"] .tile-lbl{font-size:0.75rem;letter-spacing:0.18em;}
+[data-theme="hogwarts"] .cd-sub{font-size:0.72rem;}
+[data-theme="hogwarts"] .portfolio-sub{font-size:0.9rem;}
+[data-theme="hogwarts"] .portfolio-btn{font-size:0.82rem;padding:15px 38px;letter-spacing:0.14em;}
+[data-theme="hogwarts"] .skills-hdr-label{font-size:0.92rem;letter-spacing:0.3em;}
+[data-theme="hogwarts"] .skills-hdr-title{font-size:1.05rem;}
+[data-theme="hogwarts"] .skill-tag{font-size:0.88rem;padding:5px 13px;}
+[data-theme="hogwarts"] .hud-status *{font-size:0.78rem;}
+[data-theme="hogwarts"] .hud-logo{font-size:0.85rem;letter-spacing:0.06em;}
+[data-theme="hogwarts"] .progress-label{font-size:0.82rem;}
+[data-theme="hogwarts"] .alert-text{font-size:0.9rem;}
+[data-theme="hogwarts"] .alert-text span{font-size:1rem;}
+[data-theme="hogwarts"] footer p{font-size:0.8rem;}
+
+/* ===== 3D SYSTEM ===== */
+/* Perspective context */
+.panels-section,.skills-section,.countdown-wrap{perspective:1400px;perspective-origin:50% 40%;}
+.panel,.skill-panel,.tile{transform-style:preserve-3d;will-change:transform;transition:transform 0.08s linear,border-color 0.3s,box-shadow 0.3s;}
+.panel:not(:hover),.skill-panel:not(:hover),.tile:not(:hover){transition:transform 0.55s cubic-bezier(0.23,1,0.32,1),border-color 0.3s,box-shadow 0.3s;}
+
+/* ── JARVIS: 3D light sweep on hologram ── */
+.hologram-wrap{animation:jarvisFloat 6s ease-in-out infinite;}
+@keyframes jarvisFloat{0%,100%{transform:translateY(0) rotateY(0deg);}33%{transform:translateY(-8px) rotateY(3deg);}66%{transform:translateY(3px) rotateY(-2deg);}}
+
+/* ── HP: floating panels (idle) ── */
+[data-theme="hogwarts"] .panels-grid .panel:nth-child(1){animation:hpFloat1 6.2s ease-in-out infinite;}
+[data-theme="hogwarts"] .panels-grid .panel:nth-child(2){animation:hpFloat2 7.8s ease-in-out infinite;}
+[data-theme="hogwarts"] .panels-grid .panel:nth-child(3){animation:hpFloat3 5.6s ease-in-out infinite;}
+@keyframes hpFloat1{0%,100%{transform:translateY(0) rotateZ(0deg);}50%{transform:translateY(-8px) rotateZ(0.4deg);}}
+@keyframes hpFloat2{0%,100%{transform:translateY(-4px) rotateZ(-0.2deg);}50%{transform:translateY(6px) rotateZ(0.3deg);}}
+@keyframes hpFloat3{0%,100%{transform:translateY(-5px) rotateZ(0.3deg);}50%{transform:translateY(3px) rotateZ(-0.4deg);}}
+
+/* HP: floating skill panels */
+[data-theme="hogwarts"] .skill-panel:nth-child(odd){animation:hpFloat1 7s ease-in-out infinite;}
+[data-theme="hogwarts"] .skill-panel:nth-child(even){animation:hpFloat2 6.4s ease-in-out infinite;}
+
+/* HP: floating hologram portrait */
+[data-theme="hogwarts"] .hologram-wrap{animation:hpPortraitFloat 5.5s ease-in-out infinite !important;}
+@keyframes hpPortraitFloat{0%,100%{transform:translateY(0) rotateY(0deg) rotateX(0deg);}30%{transform:translateY(-12px) rotateY(6deg) rotateX(2deg);}65%{transform:translateY(5px) rotateY(-4deg) rotateX(-1deg);}}
+
+/* HP tile float */
+[data-theme="hogwarts"] .tile{animation:hpTileFloat 4s ease-in-out infinite;}
+[data-theme="hogwarts"] .tile:nth-child(2){animation-delay:0.5s;}
+[data-theme="hogwarts"] .tile:nth-child(3){animation-delay:1s;}
+[data-theme="hogwarts"] .tile:nth-child(4){animation-delay:1.5s;}
+@keyframes hpTileFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+
+/* 3D shimmer on hover (both themes - reinforced by JS mouse-tracking) */
+.panel:hover{border-color:rgba(0,212,255,0.5);box-shadow:0 12px 40px rgba(0,212,255,0.12),0 0 20px rgba(0,212,255,0.06);}
+[data-theme="hogwarts"] .panel:hover{border-color:rgba(212,168,67,0.55);box-shadow:0 20px 60px rgba(212,168,67,0.12),0 0 30px rgba(212,168,67,0.08);}
+[data-theme="hogwarts"] .skill-panel:hover{border-color:rgba(212,168,67,0.5);box-shadow:0 16px 50px rgba(212,168,67,0.1);}
+
+/* RESPONSIVE */
+@media(max-width:800px){
+  .hero-inner{grid-template-columns:1fr;gap:30px;}
+  .hero-left{text-align:center;}.progress-section{max-width:100%;}
+  .hologram-wrap{width:200px;height:200px;}
+  .photo-frame,.photo-glitch{inset:50px;}
+  .h-ring:nth-child(3){inset:25px;}.h-ring:nth-child(4){inset:40px;}
+  header{padding:12px 18px;}.hud-status{gap:12px;font-size:0.58rem;}
+  .panels-section,.terminal-section{padding:30px 18px;}
+  .alert-outer{padding:0 18px;}
+  .corner-hud,.radar,.side-text{display:none;}
+  .cd-tiles{gap:10px;}.tile{min-width:65px;padding:12px 14px;}.tile-num{font-size:1.5rem;}
+  .skills-section{padding:30px 18px;}
+}

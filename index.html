@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="jarvis">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RUDRA // SYSTEM ONLINE</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- BOOT -->
+<div id="boot-overlay">
+  <div class="boot-logo">RUDRA</div>
+  <div class="boot-bar-wrap"><div class="boot-bar-fill" id="boot-bar"></div></div>
+  <div class="boot-text" id="boot-text">INITIALIZING SYSTEM...</div>
+</div>
+
+<!-- FX -->
+<div class="scanlines"></div>
+<div class="scan-line"></div>
+<canvas id="neural-canvas"></canvas>
+
+<!-- HUD CHROME -->
+<div class="corner-hud tl"></div><div class="corner-hud tr"></div>
+<div class="corner-hud bl"></div><div class="corner-hud br"></div>
+<div class="side-text">SYS.STATUS // ACTIVE // CLASSIFIED // BUILD.IN.PROGRESS // RUDRA.EXE</div>
+<div class="radar">
+  <div class="radar-ring"></div><div class="radar-ring"></div><div class="radar-ring"></div>
+  <div class="radar-sweep"></div><div class="radar-cross"></div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="hud-logo">RUDRA // AI-CORE v2.0</div>
+  <div class="header-right">
+    <button class="theme-toggle-btn" id="theme-toggle">🪄 HOGWARTS</button>
+    <div class="hud-status">
+      <div class="status-item"><div class="status-dot"></div>ONLINE</div>
+      <div class="status-item"><div class="status-dot warn"></div>BUILD ACTIVE</div>
+      <div class="status-item"><div class="status-dot"></div>CLASSIFIED</div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="sys-label">// CLASSIFIED PROJECT SEQUENCE ACTIVE //</div>
+      <h1 class="main-title">
+        <span class="name">RUDRA</span>
+        <span class="verb">IS COOKING </span>
+      </h1>
+      <div class="classified-tag">⚠ OPERATION: HARD MODE ACTIVATED ⚠</div>
+      <p class="cook-text">
+        The architect is deep in the lab.<br>
+        Something <span class="hl">unprecedented</span> is being forged —<br>
+        engineered with precision, built to <span class="hl">redefine the game.</span><br>
+        The world won't see it coming.
+      </p>
+      <div class="tw-wrap">
+        <div id="typewriter">&gt; INITIALIZING NEXT-GEN BUILD PROTOCOL...</div>
+      </div>
+      <div class="progress-section">
+        <div class="progress-label"><span>CORE ARCHITECTURE</span><span>67%</span></div>
+        <div class="progress-bar-wrap"><div class="progress-fill"></div></div>
+        <div class="progress-label"><span>NEURAL FRAMEWORK</span><span>42%</span></div>
+        <div class="progress-bar-wrap"><div class="progress-fill gold"></div></div>
+        <div class="progress-label"><span>CLASSIFIED MODULE Ω</span><span>89%</span></div>
+        <div class="progress-bar-wrap"><div class="progress-fill red"></div></div>
+      </div>
+    </div>
+
+    <!-- HOLOGRAM PHOTO -->
+    <div class="hologram-wrap">
+      <div class="h-ring"></div><div class="h-ring"></div>
+      <div class="h-ring"></div><div class="h-ring"></div>
+      <div class="photo-frame">
+        <!-- Replace src with your actual photo URL or relative path -->
+        <img src="PASSPORT PHOTO.jpg" alt="Rudra Jena"
+          onerror="this.style.display='none';document.getElementById('photo-ph').style.display='flex';">
+        <div class="photo-placeholder" id="photo-ph" style="display:none;">R</div>
+      </div>
+      <div class="photo-glitch"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ALERT -->
+<div class="alert-outer">
+  <div class="alert-box">
+    <div class="alert-icon">⚡</div>
+    <div class="alert-text">WARNING // ANOMALOUS INTELLIGENCE SIGNATURE DETECTED
+      <span>Subject (Rudra) operating beyond standard parameters. Innovation levels critical. Do not interfere.</span>
+    </div>
+  </div>
+</div>
+
+<!-- PANELS -->
+<section class="panels-section">
+  <div class="panels-grid">
+    <div class="panel">
+      <div class="panel-hdr"><div class="panel-icon">🧠</div><div><div class="panel-title">COGNITIVE STATUS</div><div class="panel-sub">NEURAL.ACTIVITY.MONITOR</div></div></div>
+      <div class="panel-body">Rudra's mind is running at <strong>peak throughput</strong>. Multiple build threads active. Ideas being translated into architecture at an <strong>unprecedented rate.</strong></div><br>
+      <div class="data-row"><span class="dk">FOCUS_LEVEL</span><span class="dv green">MAXIMUM</span></div>
+      <div class="data-row"><span class="dk">THREAD_COUNT</span><span class="dv">∞</span></div>
+      <div class="data-row"><span class="dk">SLEEP_CYCLES</span><span class="dv gold">OPTIONAL</span></div>
+      <div class="data-row"><span class="dk">OUTPUT_CLASS</span><span class="dv">CLASSIFIED</span></div>
+    </div>
+    <div class="panel">
+      <div class="panel-hdr"><div class="panel-icon">⚙️</div><div><div class="panel-title">BUILD MANIFEST</div><div class="panel-sub">OPERATION.PARAMETERS</div></div></div>
+      <div class="panel-body">The project is <strong>hard</strong>. Brutally hard. That's exactly why Rudra picked it. The stack runs deep, the logic is intricate, the vision is <strong>dangerously ambitious.</strong></div><br>
+      <div class="data-row"><span class="dk">DIFFICULTY</span><span class="dv">NIGHTMARE+</span></div>
+      <div class="data-row"><span class="dk">SCOPE</span><span class="dv gold">MASSIVE</span></div>
+      <div class="data-row"><span class="dk">STATUS</span><span class="dv green">IN PROGRESS</span></div>
+      <div class="data-row"><span class="dk">ETA</span><span class="dv">WHEN IT'S READY</span></div>
+    </div>
+    <div class="panel">
+      <div class="panel-hdr"><div class="panel-icon">🚀</div><div><div class="panel-title">LAUNCH PROTOCOL</div><div class="panel-sub">DEPLOYMENT.SEQUENCE</div></div></div>
+      <div class="panel-body">When this drops, the <strong>ecosystem shifts.</strong> No previews. No leaks. Just a <strong>seismic unveil</strong> when every detail is engineered to perfection.</div><br>
+      <div class="data-row"><span class="dk">REVEAL_TYPE</span><span class="dv">SUDDEN IMPACT</span></div>
+      <div class="data-row"><span class="dk">BETA_ACCESS</span><span class="dv gold">DENIED</span></div>
+      <div class="data-row"><span class="dk">LEAKS_ALLOWED</span><span class="dv">NEGATIVE</span></div>
+      <div class="data-row"><span class="dk">HYPE_LEVEL</span><span class="dv green">CRITICAL</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH SKILLS -->
+<section class="skills-section">
+  <div class="skills-hdr">
+    <div class="skills-hdr-label">// OPERATOR TECH LOADOUT //</div>
+    <div class="skills-hdr-title">SKILL MATRIX</div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-panel">
+      <div class="skill-panel-title">⚡ LANGUAGES</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">TypeScript</span>
+        <span class="skill-tag">Rust</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">Bash</span>
+      </div>
+    </div>
+    <div class="skill-panel">
+      <div class="skill-panel-title">🖥 FRONTEND</div>
+      <div class="skill-tags">
+        <span class="skill-tag">React</span>
+        <span class="skill-tag">Next.js</span>
+        <span class="skill-tag">Tailwind CSS</span>
+        <span class="skill-tag">Framer Motion</span>
+        <span class="skill-tag">Three.js</span>
+      </div>
+    </div>
+    <div class="skill-panel">
+      <div class="skill-panel-title">⚙️ BACKEND</div>
+      <div class="skill-tags">
+        <span class="skill-tag gold">Node.js</span>
+        <span class="skill-tag gold">FastAPI</span>
+        <span class="skill-tag gold">PostgreSQL</span>
+        <span class="skill-tag gold">MongoDB</span>
+        <span class="skill-tag gold">Redis</span>
+      </div>
+    </div>
+    <div class="skill-panel">
+      <div class="skill-panel-title">🧠 AI / ML</div>
+      <div class="skill-tags">
+        <span class="skill-tag green">LangChain</span>
+        <span class="skill-tag green">OpenAI API</span>
+        <span class="skill-tag green">PyTorch</span>
+        <span class="skill-tag green">Hugging Face</span>
+        <span class="skill-tag green">RAG</span>
+      </div>
+    </div>
+    <div class="skill-panel">
+      <div class="skill-panel-title">🛠 DEVOPS &amp; TOOLS</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">AWS</span>
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">Linux</span>
+        <span class="skill-tag">Vercel</span>
+        <span class="skill-tag">CI/CD</span>
+      </div>
+    </div>
+    <div class="skill-panel">
+      <div class="skill-panel-title">🔮 CLASSIFIED STACK</div>
+      <div class="skill-tags">
+        <span class="skill-tag red">█████████</span>
+        <span class="skill-tag red">████████</span>
+        <span class="skill-tag red">████████████</span>
+        <span class="skill-tag" style="color:rgba(0,212,255,0.28);border-color:rgba(0,212,255,0.1);">[REDACTED]</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<div class="countdown-wrap">
+  <div class="cd-label">// ESTIMATED TIME TO LAUNCH //</div>
+  <div class="cd-tiles">
+    <div class="tile"><span class="tile-num" id="cd-days">00</span><span class="tile-lbl">DAYS</span></div>
+    <div class="tile"><span class="tile-num" id="cd-hrs">00</span><span class="tile-lbl">HOURS</span></div>
+    <div class="tile"><span class="tile-num" id="cd-min">00</span><span class="tile-lbl">MINUTES</span></div>
+    <div class="tile"><span class="tile-num" id="cd-sec">00</span><span class="tile-lbl">SECONDS</span></div>
+  </div>
+  <div class="cd-sub"> SUBJECT TO BE UPGRADED AS LAUNCH APPROACHES </div>
+</div>
+
+<!-- TERMINAL -->
+<section class="terminal-section">
+  <div class="terminal" id="terminal-box">
+    <div class="term-header">
+      <div class="term-dot"></div><div class="term-dot"></div><div class="term-dot"></div>
+      <span class="term-title">RUDRA-AI TERMINAL v2.0 // JARVIS PROTOCOL</span>
+    </div>
+    <div class="term-body" id="term-body">
+      <div class="term-line system">══════════════════════════════════════</div>
+      <div class="term-line system">&nbsp; RUDRA SYSTEMS // SECURE SHELL v2.0</div>
+      <div class="term-line system">&nbsp; ACCESS LEVEL: VISITOR</div>
+      <div class="term-line system">══════════════════════════════════════</div>
+      <div class="term-line">&nbsp;</div>
+      <div class="term-line">Type a command and press ENTER.</div>
+      <div class="term-line system">Available: <span style="color:var(--cyan)">help</span> &nbsp;|&nbsp; <span style="color:var(--cyan)">status</span> &nbsp;|&nbsp; <span style="color:var(--cyan)">reveal</span> &nbsp;|&nbsp; <span style="color:var(--cyan)">access</span> &nbsp;|&nbsp; <span style="color:var(--cyan)">whoami</span></div>
+      <div class="term-line">&nbsp;</div>
+    </div>
+    <div class="term-input-row">
+      <span class="term-prompt">rudra@ai-core:~$&nbsp;</span>
+      <input type="text" id="term-input" placeholder="enter command..." autocomplete="off" spellcheck="false">
+    </div>
+    <div class="term-hint">// secret hint: try typing &nbsp;<span style="color:rgba(0,212,255,0.4)">konami</span> &nbsp;—— something unexpected awaits //</div>
+  </div>
+</section>
+
+<!-- PORTFOLIO BUTTON -->
+<div class="portfolio-wrap">
+  <a href="https://rudrajena.in" target="_blank" rel="noopener noreferrer" class="portfolio-btn">
+    <span>◈</span> ACCESS PORTFOLIO <span class="btn-arrow">→</span>
+  </a>
+  <div class="portfolio-sub">// rudrajena.in // CLEARANCE GRANTED //</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© RUDRA SYSTEMS // ALL RIGHTS RESERVED // CLASSIFIED LEVEL 5 // BUILD.IN.PROGRESS</p>
+</footer>
+
+<!-- WAND CURSOR -->
+<div id="wand-cursor">
+  <div class="wand-pulse"></div>
+  <svg viewBox="0 0 88 16" width="88" height="16" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="wtip" x="-150%" y="-150%" width="400%" height="400%">
+        <feGaussianBlur stdDeviation="2.5" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <filter id="sg" x="-80%" y="-80%" width="260%" height="260%">
+        <feGaussianBlur stdDeviation="0.6" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <linearGradient id="wbody" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#f0e0a8"/>
+        <stop offset="30%" stop-color="#c8a84a"/>
+        <stop offset="70%" stop-color="#8c6220"/>
+        <stop offset="100%" stop-color="#3e2008"/>
+      </linearGradient>
+      <linearGradient id="wsheen" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="rgba(255,245,190,0.5)"/>
+        <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+      </linearGradient>
+    </defs>
+    <!-- Outer glow at tip -->
+    <circle cx="4" cy="8" r="8" fill="rgba(212,168,67,0.18)" filter="url(#wtip)"/>
+    <circle cx="4" cy="8" r="5" fill="rgba(255,240,160,0.4)" filter="url(#wtip)"/>
+    <!-- Wand body (tapers: thin at tip-left, widens to handle-right) -->
+    <path d="M4 7.2 Q18 6.5 52 5.4 L68 4.8 L76 5.2 L80 8 L76 10.8 L68 11.2 L52 10.6 Q18 9.5 4 8.8 Z" fill="url(#wbody)"/>
+    <!-- Sheen highlight along top -->
+    <path d="M6 7.3 Q20 6.6 52 5.5 L68 4.9 L76 5.3" stroke="url(#wsheen)" stroke-width="0.8" fill="none"/>
+    <!-- Handle (darker, with wrap detail) -->
+    <rect x="68" y="4" width="18" height="8" rx="4" fill="#241304"/>
+    <rect x="68" y="4.5" width="18" height="3.5" rx="2" fill="rgba(140,90,30,0.3)"/>
+    <line x1="72" y1="4" x2="72" y2="12" stroke="rgba(180,120,50,0.35)" stroke-width="0.6"/>
+    <line x1="76" y1="4" x2="76" y2="12" stroke="rgba(180,120,50,0.35)" stroke-width="0.6"/>
+    <line x1="80" y1="4" x2="80" y2="12" stroke="rgba(180,120,50,0.35)" stroke-width="0.6"/>
+    <!-- Tip bright core -->
+    <circle cx="4" cy="8" r="2" fill="#fffbe8" filter="url(#wtip)"/>
+    <circle cx="4" cy="8" r="1" fill="#ffffff"/>
+  </svg>
+</div>
+
+<!-- THEME FLASH -->
+<div class="theme-flash" id="theme-flash"></div>
+
+<!-- EASTER EGG -->
+<div id="egg-modal">
+  <div class="egg-box">
+    <div class="egg-title">🥚 EASTER EGG UNLOCKED</div>
+    <div class="egg-text">
+      Congratulations, detective.<br><br>
+      You've breached the outer perimeter of Rudra's mind.<br>
+      This sector contains <span style="color:#ff88ff">classified intel</span>:<br><br>
+      ✦ Rudra debugs code at 3AM just for fun.<br>
+      ✦ Every side project is secretly a world takeover plan.<br>
+      ✦ He once fixed a bug that didn't exist… and it worked.<br>
+      ✦ The real project? <span style="color:#ff88ff">Still cooking. Still classified.</span><br><br>
+      <span style="color:rgba(255,136,255,0.35)">// SECTOR OMEGA // EYES ONLY //</span>
+    </div>
+    <button class="egg-close" onclick="document.getElementById('egg-modal').classList.remove('show')">CLOSE SECTOR</button>
+  </div>
+</div>
+
+<script src="js/audio.js"></script>
+<script src="js/canvas.js"></script>
+<script src="js/terminal.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
