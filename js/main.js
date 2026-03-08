@@ -128,7 +128,9 @@ function cycleTw(){
 setTimeout(cycleTw, 6500);
 
 // ─── COUNTDOWN (change target date here!) ───
-const TARGET = new Date(Date.now() + 90 * 24 * 60 * 60 * 1000);function tick(){
+const currentDate = new Date("03-09-2026 00:00:00"); // Set your target date here (MM-DD-YYYY HH:MM:SS)
+const TARGET = new Date(currentDate.setDate(currentDate.getDate() + 90)); // 90 days from now
+function tick(){
   let diff = Math.max(0, TARGET - new Date());
   const days = Math.floor(diff/86400000); diff %= 86400000;
   const hrs = Math.floor(diff/3600000); diff %= 3600000;
